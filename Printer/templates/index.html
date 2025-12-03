@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ระบบสั่งพิมพ์ล่วงหน้า</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        .form-card {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background-color: #4a6cf7;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 10px;
+        }
+
+        .btn-primary:hover {
+            background-color: #3c5ce0;
+        }
+
+        .sub-text {
+            font-size: 13px;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-card">
+    <div class="form-title">📄 ระบบสั่งพิมพ์ล่วงหน้า</div>
+
+    <form action="/order" method="POST" enctype="multipart/form-data">
+
+        <!-- ชื่อ-นามสกุล -->
+        <div class="mb-3">
+            <label class="form-label">ชื่อ - นามสกุลลูกค้า</label>
+            <input type="text" class="form-control" name="name" placeholder="กรอกชื่อ - นามสกุล" required>
+        </div>
+
+        <!-- เบอร์โทร -->
+        <div class="mb-3">
+            <label class="form-label">เบอร์โทร</label>
+            <input type="text" class="form-control" name="phone" placeholder="กรอกเบอร์โทร" required>
+        </div>
+
+        <!-- วิธีรับสินค้า -->
+        <div class="mb-3">
+            <label class="form-label">การรับสินค้า</label>
+            <select class="form-select" name="receive_method" id="receiveMethod" required>
+                <option value="">เลือกวิธีรับสินค้า</option>
+                <option value="pickup">มารับเอง</option>
+                <option value="delivery">ให้จัดส่ง</option>
+            </select>
+        </div>
+
+        <!-- ที่อยู่ -->
+        <div class="mb-3 d-none" id="addressSection">
+            <label class="form-label">ที่อยู่สำหรับจัดส่ง</label>
+            <textarea class="form-control" name="address" rows="3" placeholder="กรอกที่อยู่"></textarea>
+        </div>
+
+        <!-- วันและเวลา -->
+        <div class="mb-3">
+            <label class="form-label">วันและเวลาที่ต้องการรับ / จัดส่ง</label>
+            <input type="datetime-local" class="form-control" name="datetime" required>
+        </div>
+
+        <!-- ประเภท Order -->
+        <div class="mb-3">
+            <label class="form-label">ประเภท Order</label>
+            <select name="order_type" class="form-control" required>
+                <option value="">เลือกประเภท</option>
+                {% for ot in order_types %}
+                <option value="{{ ot.name }}">
+                    {{ ot.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+
+        <!-- อัปโหลดไฟล์ -->
+        <div class="mb-3">
+            <label class="form-label">อัปโหลดไฟล์ / รูปที่ต้องการสั่งพิมพ์</label>
+            <input type="file" class="form-control" name="file" required>
+            <div class="sub-text">รองรับ PDF, JPG, PNG, DOCX</div>
+        </div>
+
+        <!-- ช่องทางชำระเงิน -->
+        <div class="mb-3">
+            <label class="form-label">ช่องทางการชำระเงิน</label>
+            <select class="form-select" name="payment" id="paymentMethod" required>
+                <option value="">เลือกช่องทาง</option>
+                <option value="qr">QR พร้อมเพย์</option>
+                <option value="bank">โอนผ่านบัญชีธนาคาร</option>
+                <option value="cash">ชำระเงินสด</option>
+            </select>
+        </div>
+
+        <!-- แสดง QR -->
+        <div id="qrBox" class="text-center d-none">
+            <p class="mt-2">สแกนเพื่อชำระเงิน</p>
+            <img src="/static/qr/qr.png" 
+                 style="width: 220px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+        </div>
+
+        <!-- ปุ่มส่ง -->
+        <button type="submit" class="btn btn-primary w-100 mt-3">ส่งข้อมูลสั่งพิมพ์</button>
+
+    </form>
+</div>
+
+<script>
+    // แสดง/ซ่อนช่องที่อยู่
+    document.getElementById("receiveMethod").addEventListener("change", function () {
+        const addressSection = document.getElementById("addressSection");
+        if (this.value === "delivery") {
+            addressSection.classList.remove("d-none");
+        } else {
+            addressSection.classList.add("d-none");
+        }
+    });
+
+    // แสดง/ซ่อน QR
+    document.getElementById("paymentMethod").addEventListener("change", function () {
+        const qrBox = document.getElementById("qrBox");
+        if (this.value === "qr") {
+            qrBox.classList.remove("d-none");
+        } else {
+            qrBox.classList.add("d-none");
+        }
+    });
+</script>
+</body>
+</html>

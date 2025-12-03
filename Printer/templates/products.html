@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>รายการสินค้า</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>ชื่อสินค้า</th>
+        <th>ราคา (บาท)</th>
+    </tr>
+    {% for product in products %}
+    <tr>
+        <td>{{ product.id }}</td>
+        <td>{{ product.name }}</td>
+        <td>{{ product.price }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

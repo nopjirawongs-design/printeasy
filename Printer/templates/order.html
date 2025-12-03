@@ -1,0 +1,11 @@
+<div class="mb-3">
+    <label>ประเภท Order</label>
+    <select name="order_type" class="form-control" required>
+        <option value="">เลือกประเภท</option>
+        {% for ot in order_types %}
+        <option value="{{ ot.name }}" {% if ot.name == selected_type %}selected{% endif %}>
+            {{ ot.name }}
+        </option>
+        {% endfor %}
+    </select>
+</div>

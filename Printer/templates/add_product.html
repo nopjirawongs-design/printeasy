@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>เพิ่มสินค้าใหม่</h2>
+<form method="POST">
+    ชื่อสินค้า: <input type="text" name="name" required><br><br>
+    ราคา (บาท): <input type="number" name="price" step="0.01" required><br><br>
+    <button type="submit">เพิ่มสินค้า</button>
+</form>
+{% endblock %}

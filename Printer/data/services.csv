@@ -1,0 +1,4 @@
+service_id,service_name,description,price_per_page,paper_type,color_option
+1,พิมพ์ขาว-ดำ A4,พิมพ์เอกสารทั่วไป,2,A4,ขาว-ดำ
+2,พิมพ์สี A4,พิมพ์เอกสารสี คุณภาพสูง,5,A4,สี
+3,พิมพ์ขาว-ดำ A3,พิมพ์เอกสารขนาดใหญ่,4,A3,ขาว-ดำ

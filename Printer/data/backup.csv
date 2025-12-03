@@ -1,0 +1,5 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>สำรองข้อมูลเสร็จเรียบร้อย</h2>
+<p>ไฟล์ CSV ถูกสร้างแล้ว: <strong>{{ filename }}</strong></p>
+{% endblock %}
